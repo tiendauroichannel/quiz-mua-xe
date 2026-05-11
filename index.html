@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài Test Mua Xe — Tiền Đâu Rồi?</title>
+<meta name="description" content="Làm bài test 2 phút để biết anh chị đã sẵn sàng mua xe chưa.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  background: #111111;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  color: #FFFFFF;
+}
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #AAAAAA;
+}
+.progress-category {
+  font-size: 12px;
+  font-weight: 600;
+  color: #E63946;
+  background: rgba(230,57,70,0.12);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.progress-bar {
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.progress-fill {
+  height: 100%;
+  background: #E63946;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.question-wrapper {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.question-wrapper.fade-out {
+  opacity: 0;
+  transform: translateY(20px);
+}
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 28px;
+  color: #FFFFFF;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.option-btn {
+  width: 100%;
+  padding: 16px 20px;
+  background: #222222;
+  border: 1.5px solid #333333;
+  border-radius: 12px;
+  color: #AAAAAA;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  line-height: 1.5;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: #E63946;
+  color: #FFFFFF;
+}
+.option-btn.selected {
+  background: rgba(230,57,70,0.1);
+  border-color: #E63946;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.option-btn.dimmed {
+  opacity: 0.4;
+}
+.option-btn:disabled {
+  cursor: default;
+}
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: #444;
+  font-weight: 500;
+}
+
+/* Result styles */
+.result-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.result-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #AAAAAA;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.result-percent {
+  display: inline-block;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.result-level {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.result-summary {
+  font-size: 17px;
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.result-detail {
+  font-size: 15px;
+  color: #AAAAAA;
+  line-height: 1.6;
+}
+.detail-card {
+  background: #222222;
+  border: 1px solid #333333;
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+}
+.detail-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #AAAAAA;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+.cat-row {
+  margin-bottom: 20px;
+}
+.cat-row:last-child { margin-bottom: 0; }
+.cat-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.cat-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.cat-percent {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cat-bar {
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+.action-box {
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+}
+.action-label {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.action-text {
+  font-size: 14px;
+  color: #AAAAAA;
+  line-height: 1.6;
+}
+.restart-btn {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 2px solid #333333;
+  border-radius: 12px;
+  color: #AAAAAA;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.restart-btn:hover {
+  border-color: #AAAAAA;
+  color: #FFFFFF;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+const questions = [
+  { id:1, category:"Thu nhập ổn định", question:"Thu nhập hàng tháng của anh chị trong 12 tháng qua như thế nào?", options:[
+    {text:"Ổn định, chênh lệch không quá 20% giữa các tháng",score:3},
+    {text:"Khá ổn, thỉnh thoảng có tháng thấp hơn bình thường",score:2},
+    {text:"Lên xuống thất thường, tháng cao gấp 3-4 lần tháng thấp",score:1},
+    {text:"Chưa ổn định, mới đi làm hoặc đang chuyển việc",score:0}
+  ]},
+  { id:2, category:"Thu nhập ổn định", question:"Nguồn thu nhập chính của anh chị duy trì được bao lâu rồi?", options:[
+    {text:"Trên 2 năm",score:3},
+    {text:"1 tới 2 năm",score:2},
+    {text:"6 tháng tới 1 năm",score:1},
+    {text:"Dưới 6 tháng",score:0}
+  ]},
+  { id:3, category:"Quỹ khẩn cấp", question:"Anh chị hiện có quỹ khẩn cấp (tiền mặt hoặc tiết kiệm dễ rút) không?", options:[
+    {text:"Có, đủ cho 6 tháng chi phí sống trở lên",score:3},
+    {text:"Có, đủ cho 3 tới 5 tháng",score:2},
+    {text:"Có nhưng chỉ đủ 1 tới 2 tháng",score:1},
+    {text:"Chưa có hoặc gần như không có",score:0}
+  ]},
+  { id:4, category:"Quỹ khẩn cấp", question:"Nếu mua xe, quỹ khẩn cấp của anh chị còn đủ cho bao lâu (đã tính thêm chi phí nuôi xe)?", options:[
+    {text:"Vẫn đủ 6 tháng trở lên",score:3},
+    {text:"Còn khoảng 3 tới 5 tháng",score:2},
+    {text:"Chỉ còn 1 tới 2 tháng",score:1},
+    {text:"Sẽ dùng hết quỹ khẩn cấp để đóng tiền xe",score:0}
+  ]},
+  { id:5, category:"Tỷ lệ chi phí", question:"Tổng chi phí xe hàng tháng (trả góp, xăng, bảo hiểm, gửi xe, bảo dưỡng) chiếm bao nhiêu phần trăm thu nhập?", options:[
+    {text:"Dưới 15%",score:3},
+    {text:"15% tới 25%",score:2},
+    {text:"25% tới 35%",score:1},
+    {text:"Trên 35%",score:0}
+  ]},
+  { id:6, category:"Tỷ lệ chi phí", question:"Sau khi trừ tất cả chi phí xe, anh chị còn tiết kiệm được bao nhiêu mỗi tháng?", options:[
+    {text:"Trên 20% thu nhập",score:3},
+    {text:"10% tới 20%",score:2},
+    {text:"Dưới 10%",score:1},
+    {text:"Không còn gì hoặc phải bù từ tiết kiệm cũ",score:0}
+  ]},
+  { id:7, category:"Nhu cầu thật", question:"Anh chị sẽ dùng xe bao nhiêu ngày mỗi tuần?", options:[
+    {text:"6 tới 7 ngày, xe là phương tiện chính",score:3},
+    {text:"4 tới 5 ngày",score:2},
+    {text:"2 tới 3 ngày, chủ yếu cuối tuần",score:1},
+    {text:"Chưa rõ, mua rồi tính",score:0}
+  ]},
+  { id:8, category:"Nhu cầu thật", question:"Nếu không ai biết anh chị có xe, anh chị có còn muốn mua không?", options:[
+    {text:"Có, vì tôi cần xe để giải quyết vấn đề cụ thể hàng ngày",score:3},
+    {text:"Có, nhưng cũng một phần vì tiện và thoải mái hơn",score:2},
+    {text:"Hmmm, phải suy nghĩ lại",score:1},
+    {text:"Thú thật thì có lẽ không",score:0}
+  ]},
+  { id:9, category:"Khả năng đầu tư", question:"Sau khi mua xe, anh chị có còn đầu tư đều đặn mỗi tháng không?", options:[
+    {text:"Có, vẫn đầu tư ít nhất 15% thu nhập",score:3},
+    {text:"Có nhưng giảm xuống còn 5% tới 15%",score:2},
+    {text:"Có thể phải tạm dừng 1 tới 2 năm",score:1},
+    {text:"Không còn tiền để đầu tư",score:0}
+  ]},
+  { id:10, category:"Khả năng đầu tư", question:"Anh chị đang ở độ tuổi nào?", options:[
+    {text:"Trên 40, đã có tài sản tích lũy",score:3},
+    {text:"35 tới 40, tài chính tương đối ổn",score:2},
+    {text:"28 tới 35, đang trong giai đoạn tích lũy",score:1},
+    {text:"Dưới 28, mới bắt đầu sự nghiệp",score:0}
+  ]}
+];
+
+const categories = [
+  {name:"Thu nhập ổn định", ids:[1,2], icon:"💰"},
+  {name:"Quỹ khẩn cấp", ids:[3,4], icon:"🛡️"},
+  {name:"Tỷ lệ chi phí", ids:[5,6], icon:"📊"},
+  {name:"Nhu cầu thật", ids:[7,8], icon:"🎯"},
+  {name:"Khả năng đầu tư", ids:[9,10], icon:"📈"}
+];
+
+let current = 0;
+let answers = {};
+const app = document.getElementById('app');
+
+function getColor(pct) {
+  if (pct >= 80) return '#22c55e';
+  if (pct >= 50) return '#eab308';
+  if (pct >= 30) return '#f97316';
+  return '#ef4444';
+}
+
+function getResult(score) {
+  const pct = Math.round((score/30)*100);
+  if (score >= 25) return {level:"SẴN SÀNG",color:"#22c55e",pct,summary:"Anh chị đủ điều kiện tài chính để mua xe.",detail:"Thu nhập ổn định, quỹ khẩn cấp vững, chi phí xe trong tầm kiểm soát, nhu cầu rõ ràng, và khả năng đầu tư không bị ảnh hưởng. Nếu đã chọn được xe phù hợp, đây là thời điểm hợp lý.",action:"Bước tiếp theo: So sánh tổng chi phí sở hữu giữa các dòng xe, đừng chỉ nhìn giá mua."};
+  if (score >= 18) return {level:"GẦN SẴN SÀNG",color:"#eab308",pct,summary:"Anh chị gần đủ điều kiện, nhưng có 1 tới 2 điểm cần cải thiện.",detail:"Nhìn chung tài chính ổn nhưng còn vài lỗ hổng. Có thể quỹ khẩn cấp chưa đủ dày, hoặc chi phí xe đang chiếm tỷ lệ hơi cao, hoặc nhu cầu sử dụng chưa thật sự rõ ràng.",action:"Bước tiếp theo: Xem lại kết quả từng mục bên dưới, tập trung cải thiện mục nào dưới 50% trước khi quyết định."};
+  if (score >= 10) return {level:"CHƯA NÊN",color:"#f97316",pct,summary:"Mua xe lúc này sẽ tạo áp lực tài chính đáng kể.",detail:"Nhiều điều kiện chưa đáp ứng. Nếu mua bây giờ, khả năng cao anh chị sẽ phải hy sinh tiết kiệm, đầu tư, hoặc chất lượng cuộc sống. Rủi ro tài chính cao nếu gặp biến cố.",action:"Bước tiếp theo: Tập trung xây quỹ khẩn cấp và ổn định thu nhập trước. Đặt mục tiêu cụ thể, ví dụ 6 tháng nữa làm lại bài test này."};
+  return {level:"DỪNG LẠI",color:"#ef4444",pct,summary:"Thời điểm này chưa phù hợp để mua xe.",detail:"Hầu hết các điều kiện tài chính cơ bản chưa sẵn sàng. Mua xe bây giờ có rủi ro rất cao, dễ rơi vào vòng xoáy nợ và stress tài chính.",action:"Bước tiếp theo: Ưu tiên ổn định thu nhập và xây quỹ khẩn cấp. Xe có thể đợi, nhưng nền tảng tài chính thì không nên đợi."};
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const progress = ((current) / questions.length) * 100;
+
+  app.innerHTML = `
+    <div class="progress-header">
+      <span class="progress-count">Câu ${current+1}/${questions.length}</span>
+      <span class="progress-category">${q.category}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="question-wrapper" id="qw">
+      <h2>${q.question}</h2>
+      <div class="options">
+        ${q.options.map((o,i) => `<button class="option-btn" data-idx="${i}" data-score="${o.score}">${o.text}</button>`).join('')}
+      </div>
+    </div>
+    <div class="footer">Tiền Đâu Rồi?</div>
+  `;
+
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (this.classList.contains('selected')) return;
+      const score = parseInt(this.dataset.score);
+      const idx = parseInt(this.dataset.idx);
+      answers[q.id] = score;
+
+      document.querySelectorAll('.option-btn').forEach((b,i) => {
+        if (i === idx) b.classList.add('selected');
+        else b.classList.add('dimmed');
+        b.disabled = true;
+      });
+
+      setTimeout(() => {
+        document.getElementById('qw').classList.add('fade-out');
+        setTimeout(() => {
+          current++;
+          if (current < questions.length) renderQuestion();
+          else renderResult();
+        }, 300);
+      }, 400);
+    });
+  });
+}
+
+function renderResult() {
+  const totalScore = Object.values(answers).reduce((a,b) => a+b, 0);
+  const r = getResult(totalScore);
+
+  const catHTML = categories.map(cat => {
+    const total = cat.ids.reduce((s,id) => s + (answers[id]||0), 0);
+    const pct = Math.round((total/6)*100);
+    const color = getColor(pct);
+    return `
+      <div class="cat-row">
+        <div class="cat-row-header">
+          <span class="cat-name">${cat.icon} ${cat.name}</span>
+          <span class="cat-percent" style="color:${color}">${pct}%</span>
+        </div>
+        <div class="cat-bar"><div class="cat-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="question-wrapper" id="qw">
+      <div class="result-header">
+        <div class="result-label">Kết quả của anh chị</div>
+        <div class="result-percent" style="color:${r.color}">${r.pct}%</div>
+        <div class="result-level" style="color:${r.color}">${r.level}</div>
+        <div class="result-summary">${r.summary}</div>
+        <div class="result-detail">${r.detail}</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Chi tiết từng mục</div>
+        ${catHTML}
+      </div>
+      <div class="action-box" style="background:${r.color}15;border:1px solid ${r.color}40">
+        <div class="action-label" style="color:${r.color}">▶ Bước tiếp theo</div>
+        <div class="action-text">${r.action}</div>
+      </div>
+      <button class="restart-btn" id="restartBtn">Làm lại từ đầu</button>
+      <div class="footer" style="margin-top:32px">Tiền Đâu Rồi? — Kênh về tâm lý tiền bạc</div>
+    </div>
+  `;
+
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    current = 0;
+    answers = {};
+    renderQuestion();
+  });
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
